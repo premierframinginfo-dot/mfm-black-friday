@@ -132,7 +132,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     <label for="of-email" class="of-lab">Your email</label>
     <input id="of-email" type="email" required autocomplete="email" placeholder="you@example.com">
     <button type="submit" class="of-go">REVEAL MY OFFER</button>
-    <p class="of-small">Your offer is held under this email for 48 hours. We'll send you a reminder before it ends.</p>
+    <p class="of-small">Your offer is held under this email for 24 hours. We'll send you a reminder before it ends.</p>
     <p class="of-err" id="of-err" hidden>Please enter a valid email.</p>
   </form>
 
@@ -157,7 +157,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
 <script>
 (function(){
   var LINKS={"200":"https://buy.stripe.com/aFa4gz3Xz6sP1UT86B6kg04","500":"https://buy.stripe.com/7sYcN53Xz18v6b9aeJ6kg05","1000":"https://buy.stripe.com/3cI14nbq14kH43186B6kg06","custom":"https://buy.stripe.com/fZu6oH8dPeZl0QPaeJ6kg07"}, SHEET="https://script.google.com/macros/s/AKfycbxadnXU1xpwHz77IsxcyHKN9ZCqIUWZnjHcop5fIpYc01oRxZyba95kdjFuN39mE2OT/exec";
-  var END=new Date("2026-12-03T00:00:00+00:00").getTime(), SCRATCH_END=new Date("2026-12-01T00:00:00+00:00").getTime(), HOLD=48*36e5; /* scratch until midnight Monday; each offer held 48 hours from its scratch */
+  var END=new Date("2026-12-03T00:00:00+00:00").getTime(), SCRATCH_END=new Date("2026-12-01T00:00:00+00:00").getTime(), HOLD=24*36e5; /* scratch until midnight Monday; each offer held 24 hours from its scratch */
   var $=function(i){return document.getElementById(i)},g=function(n){return "£"+Math.round(n).toLocaleString("en-GB")};
   if(Date.now()>=END){$("of-form").hidden=true;$("of-closed").hidden=false;return}
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -178,13 +178,13 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   }
   function record(){if(ls("mfm_offer_seen")===email)return;ls("mfm_offer_seen",email);
     try{var fd=new FormData();fd.append("tab","MFM scratch offers");fd.append("form","MFM Black Friday scratch offer");fd.append("first_name","");fd.append("last_name","");fd.append("email",email);fd.append("phone","");
-      fd.append("message","Scratch offer: "+pct+"% extra\nCode: "+code+"\nHeld for 48 hours, until "+fmt(heldUntil(email)));fd.append("opt_in","No");fd.append("notify","0");
+      fd.append("message","Scratch offer: "+pct+"% extra\nCode: "+code+"\nHeld for 24 hours, until "+fmt(heldUntil(email)));fd.append("opt_in","No");fd.append("notify","0");
       fetch(SHEET,{method:"POST",mode:"no-cors",body:fd}).catch(function(){})}catch(e){}
     try{if(window.gtag)gtag("event","scratch_reveal",{result:String(pct)});if(window.fbq)fbq("track","Lead")}catch(e){}}
   function showBuy(){var m=1+pct/100,h="";
     [["200",""],["500","top"],["1000",""]].forEach(function(a){h+='<a class="of-v '+a[1]+'" href="'+LINKS[a[0]]+'" data-amount="'+a[0]+'"><span>Pay '+g(+a[0])+'</span><b>Get '+g(a[0]*m)+'</b><i>BUY &rarr;</i></a>'});
     h+='<a class="of-v" href="'+LINKS.custom+'" data-amount="custom"><span>Your own amount</span><b>+'+pct+'% extra</b><i>BUY &rarr;</i></a>';
-    $("of-grid").innerHTML=h;$("of-held").textContent="Your "+pct+"% is held for you for 48 hours, until "+fmt(heldUntil(email))+".";$("of-same").textContent=email;$("of-buy").hidden=false;
+    $("of-grid").innerHTML=h;$("of-held").textContent="Your "+pct+"% is held for you for 24 hours, until "+fmt(heldUntil(email))+".";$("of-same").textContent=email;$("of-buy").hidden=false;
     [].forEach.call(document.querySelectorAll(".of-v"),function(a){a.addEventListener("click",function(){var k=a.getAttribute("data-amount"),p=+k>0?+k:0;
       ls("mfm_bf26",JSON.stringify(p?{pay:p,get:p*m,rate:pct/100,offer:pct,code:code,at:Date.now()}:{custom:true,pay:0,rate:pct/100,row:{rate:pct/100},offer:pct,code:code,at:Date.now()}));
       try{if(window.fbq)fbq("track","InitiateCheckout",p?{value:p,currency:"GBP"}:{});if(window.gtag)gtag("event","begin_checkout",p?{value:p,currency:"GBP"}:{})}catch(e){}})});}
