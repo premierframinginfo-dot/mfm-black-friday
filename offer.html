@@ -145,7 +145,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   <div id="of-buy" hidden>
     <p class="of-held" id="of-held"></p>
     <div class="of-grid" id="of-grid"></div>
-    <p class="of-small" style="margin-top:14px">Use <strong id="of-same"></strong> at checkout so Gary can match your offer. Card, Apple Pay or Google Pay. No expiry on the voucher.</p>
+    <p class="of-small" style="margin-top:14px">Your offer is saved to <strong id="of-same"></strong>. Card, Apple Pay or Google Pay. No expiry on the voucher.</p>
     <p style="margin:18px 0 0"><button type="button" class="sc-btn" id="of-change">Not you? Use a different email</button></p>
   </div>
 
@@ -182,8 +182,8 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
       fetch(SHEET,{method:"POST",mode:"no-cors",body:fd}).catch(function(){})}catch(e){}
     try{if(window.gtag)gtag("event","scratch_reveal",{result:String(pct)});if(window.fbq)fbq("track","Lead")}catch(e){}}
   function showBuy(){var m=1+pct/100,h="";
-    [["200",""],["500","top"],["1000",""]].forEach(function(a){h+='<a class="of-v '+a[1]+'" href="'+LINKS[a[0]]+'" data-amount="'+a[0]+'"><span>Pay '+g(+a[0])+'</span><b>Get '+g(a[0]*m)+'</b><i>BUY &rarr;</i></a>'});
-    h+='<a class="of-v" href="'+LINKS.custom+'" data-amount="custom"><span>Your own amount</span><b>+'+pct+'% extra</b><i>BUY &rarr;</i></a>';
+    [["200",""],["500","top"],["1000",""]].forEach(function(a){h+='<a class="of-v '+a[1]+'" href="'+LINKS[a[0]]+'?prefilled_email='+encodeURIComponent(email)+'" data-amount="'+a[0]+'"><span>Pay '+g(+a[0])+'</span><b>Get '+g(a[0]*m)+'</b><i>BUY &rarr;</i></a>'});
+    h+='<a class="of-v" href="'+LINKS.custom+'?prefilled_email='+encodeURIComponent(email)+'" data-amount="custom"><span>Your own amount</span><b>+'+pct+'% extra</b><i>BUY &rarr;</i></a>';
     $("of-grid").innerHTML=h;$("of-held").textContent="Your "+pct+"% is held for you for 24 hours, until "+fmt(heldUntil(email))+".";$("of-same").textContent=email;$("of-buy").hidden=false;
     [].forEach.call(document.querySelectorAll(".of-v"),function(a){a.addEventListener("click",function(){var k=a.getAttribute("data-amount"),p=+k>0?+k:0;
       ls("mfm_bf26",JSON.stringify(p?{pay:p,get:p*m,rate:pct/100,offer:pct,code:code,at:Date.now()}:{custom:true,pay:0,rate:pct/100,row:{rate:pct/100},offer:pct,code:code,at:Date.now()}));
