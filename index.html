@@ -285,7 +285,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     <h1 style="position: relative; margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: 3px; color: #FFFFFF; max-width: 860px"><span class="h1-bf">BLACK FRIDAY<br></span><span id="hero-rate" style="font-weight: 400">30% EXTRA FREE</span></h1>
     <p style="position: relative; margin: 0; font-size: 20px; line-height: 1.6; font-weight: 500; color: #FFFFFF; text-shadow: 0 1px 10px rgba(0,0,0,0.7); max-width: 720px" id="hero-ex">Buy a MisterFrameMan voucher and receive an extra 30% for free.<br>For example: buy a £500 voucher and receive a £650 voucher.</p>
     <form id="hero-scratch" hidden novalidate class="ticket">
-      <div class="tk-row"><input id="hs-email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button type="submit">REVEAL MY OFFER &rarr;</button></div>
+      <div class="tk-row"><input id="hs-email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button type="submit">SCRATCH MY CARD &rarr;</button></div>
     </form>
     <p id="cd-label" style="position: relative; margin: 14px 0 0; font-size: 18px; font-weight: 700; letter-spacing: 5px; color: #DFD2B2">CLOSES IN</p>
     <div id="cd-wrap" style="position: relative; display: flex; gap: 10px; align-items: flex-end; margin-top: 10px">
@@ -528,7 +528,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     {start:"2026-11-23T09:00:00+00:00", rate:0.5, vip:true, closing:"Ends midnight Wednesday. Then it drops to 30%.", terms:"50% extra on any amount, VIP early access from 9am Monday 23 November until midnight Wednesday 25 November 2026."},              /* VIP window: only people who arrive with ?vip=early see it */
     {start:"2026-11-26T00:00:00+00:00", gap:true, vip:true},             /* VIP window closes at midnight Wednesday; closed until 8am Thursday */
     {start:"2026-11-26T08:00:00+00:00", rate:0.3, closing:"Four days. Then it's gone.", terms:"30% extra on any amount, available from 8am Thursday 26 November until midnight Sunday 29 November 2026."},                        /* public: 30% any amount, Thursday 8am to Sunday midnight */
-    {start:"2026-11-30T00:00:00+00:00", rate:0.3, label:"CYBER MONDAY · ONE DAY ONLY", closing:"Extended for one last day. Ends at midnight tonight.", terms:"30% extra on any amount, extended until midnight Monday 30 November 2026. Personal offers: enter your email and scratch to reveal your extra, minimum 30%, up to 50%, decided at random. Your offer is held under that email until midnight Wednesday 2 December 2026.", scratch:true} /* Cyber Monday: 50% any amount, 24 hours */
+    {start:"2026-11-30T00:00:00+00:00", rate:0.3, label:"CYBER MONDAY · TODAY ONLY", closing:"Extended for one last day. Ends at midnight tonight.", terms:"30% extra on any amount, extended until midnight Monday 30 November 2026. Personal offers: enter your email and scratch to reveal your extra, minimum 30%, up to 50%, decided at random. Your offer is held under that email until midnight Wednesday 2 December 2026.", scratch:true} /* Cyber Monday: 50% any amount, 24 hours */
   ];
   var CLOSE=new Date("2026-12-01T00:00:00+00:00").getTime();
   var LINKS={ /* LIVE Stripe Payment Links, Premier Framing account, made 16 Nov 2026 */
@@ -555,7 +555,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     document.getElementById("hero-ex").innerHTML=ex;
     document.getElementById("choose-h").innerHTML="Buy a Voucher &amp; Receive "+pct(topRate(r))+" Extra Free"+(r.min!=null?" on "+gbp(r.min)+"+":"");
     var eb=document.getElementById("hero-eyebrow");if(eb)eb.textContent=r.label?r.label:(r.vip?"BLACK FRIDAY · VIP EARLY ACCESS":"BLACK FRIDAY · FOUR DAYS ONLY");
-    if(r.scratch){document.getElementById("hero-rate").textContent="TAKE A CHANCE.";var hb=document.querySelector(".h1-bf");if(hb)hb.style.display="none";document.getElementById("hero-ex").innerHTML="Scratch for up to 50% extra free on any framing voucher.<br>Every card wins at least 30%.";document.getElementById("choose-h").innerHTML="Scratch First, Then Choose Your Voucher";var ci=document.getElementById("choose-intro");if(ci)ci.textContent="Scratch your card at the top first. Your personal figures show before you pay.";}
+    if(r.scratch){document.getElementById("hero-rate").textContent="UP TO 50% EXTRA FREE";var hb=document.querySelector(".h1-bf");if(hb)hb.style.display="none";document.getElementById("hero-ex").innerHTML="Buy a £500 voucher, get <strong>£650 to £750</strong> of framing.<br>Enter your email and scratch to reveal yours. Every card wins.";document.getElementById("choose-h").innerHTML="Scratch First, Then Choose Your Voucher";var ci=document.getElementById("choose-intro");if(ci)ci.textContent="Scratch your card at the top first. Your personal figures show before you pay.";}
   }
   function rateFor(amount){var r=currentRow();if(r.min!=null&&amount<r.min)return r.below;return r.rate}
   function pct(x){return Math.round(x*100)+"%"}
