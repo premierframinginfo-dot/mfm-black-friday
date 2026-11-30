@@ -263,6 +263,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
 <style>
 .ticket{position:relative;box-sizing:border-box;width:100%;max-width:520px;margin:26px auto 0}
 .ticket[hidden]{display:none}
+.pcts{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin:6px 0 14px}.pcts b{font-size:clamp(34px,7vw,58px);line-height:1;font-weight:700;color:#DFD2B2;letter-spacing:1px}.pcts b:last-child{color:#fff}
 .tk-row{display:flex;align-items:stretch;border-bottom:1px solid #C4A468}
 .tk-row input{flex:1 1 auto;min-width:0;font:inherit;font-size:17px;padding:14px 4px;border:0;background:transparent;color:#fff;outline:none}
 .tk-row input::placeholder{color:rgba(255,255,255,.55)}
@@ -555,7 +556,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     document.getElementById("hero-ex").innerHTML=ex;
     document.getElementById("choose-h").innerHTML="Buy a Voucher &amp; Receive "+pct(topRate(r))+" Extra Free"+(r.min!=null?" on "+gbp(r.min)+"+":"");
     var eb=document.getElementById("hero-eyebrow");if(eb)eb.textContent=r.label?r.label:(r.vip?"BLACK FRIDAY · VIP EARLY ACCESS":"BLACK FRIDAY · FOUR DAYS ONLY");
-    if(r.scratch){document.getElementById("hero-rate").textContent="UP TO 50% EXTRA FREE";var hb=document.querySelector(".h1-bf");if(hb)hb.style.display="none";document.getElementById("hero-ex").innerHTML="Buy a £500 voucher, get <strong>£650 to £750</strong> of framing.<br>Enter your email and scratch to reveal yours. Every card wins.";document.getElementById("choose-h").innerHTML="Scratch First, Then Choose Your Voucher";var ci=document.getElementById("choose-intro");if(ci)ci.textContent="Scratch your card at the top first. Your personal figures show before you pay.";}
+    if(r.scratch){document.getElementById("hero-rate").textContent="UP TO 50% EXTRA FREE";var hb=document.querySelector(".h1-bf");if(hb)hb.style.display="none";document.getElementById("hero-ex").innerHTML="<span class=\"pcts\"><b>35%</b><b>40%</b><b>45%</b><b>50%</b></span>Every card wins one. Scratch to find out which.<br>£500 becomes <strong>£675 to £750</strong> of framing.";document.getElementById("choose-h").innerHTML="Scratch First, Then Choose Your Voucher";var ci=document.getElementById("choose-intro");if(ci)ci.textContent="Scratch your card at the top first. Your personal figures show before you pay.";}
   }
   function rateFor(amount){var r=currentRow();if(r.min!=null&&amount<r.min)return r.below;return r.rate}
   function pct(x){return Math.round(x*100)+"%"}
