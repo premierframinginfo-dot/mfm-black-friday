@@ -166,7 +166,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   function codeFor(e){return "MFM-"+(hash("code:"+e)%1679616).toString(36).toUpperCase().padStart(4,"0")}
   var email=null,pct=0,code="";
   function heldUntil(e){var k="mfm_offer_t:"+e,t=+ls(k);if(!t){t=Date.now();ls(k,String(t))}return t+HOLD}
-  function fmt(t){var d=new Date(t);return d.toLocaleString("en-GB",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}).replace(","," at")}
+  function fmt(t){var d=new Date(t),o={timeZone:"Europe/London"};return d.toLocaleDateString("en-GB",Object.assign({weekday:"long",day:"numeric",month:"long"},o))+" at "+d.toLocaleTimeString("en-GB",Object.assign({hour:"2-digit",minute:"2-digit"},o))}
   function start(e){if(!ls("mfm_offer_t:"+e)&&Date.now()>=SCRATCH_END){$("of-form").hidden=true;$("of-closed").hidden=false;return}
     var until=heldUntil(e);if(Date.now()>=until){$("of-form").hidden=true;$("of-closed").hidden=false;return}
     email=e;pct=pctFor(e);code=codeFor(e);ls("mfm_offer_email",e);$("of-form").hidden=true;
@@ -180,6 +180,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     try{var fd=new FormData();fd.append("tab","MFM scratch offers");fd.append("form","MFM Black Friday scratch offer");fd.append("first_name","");fd.append("last_name","");fd.append("email",email);fd.append("phone","");
       fd.append("message","Scratch offer: "+pct+"% extra\nCode: "+code+"\nHeld for 24 hours, until "+fmt(heldUntil(email)));fd.append("opt_in","No");fd.append("notify","0");
       fetch(SHEET,{method:"POST",mode:"no-cors",body:fd}).catch(function(){})}catch(e){}
+    try{var mk=new FormData();mk.append("email",email);mk.append("offer",String(pct));mk.append("code",code);mk.append("offer_ends",fmt(heldUntil(email)));mk.append("source","MFM scratch card");fetch("https://hook.eu1.make.com/2ts6v1pxr9yve85q53h14wd631s7j8tf",{method:"POST",mode:"no-cors",body:mk}).catch(function(){})}catch(e){}
     try{if(window.gtag)gtag("event","scratch_reveal",{result:String(pct)});if(window.fbq)fbq("track","Lead")}catch(e){}}
   function showBuy(){var m=1+pct/100,h="";
     [["200",""],["500","top"],["1000",""]].forEach(function(a){var amt=+a[0],ref="bf26-r"+pct+"-pay"+amt+"-get"+Math.round(amt*m);h+='<a class="of-v '+a[1]+'" href="'+LINKS[a[0]]+'?prefilled_email='+encodeURIComponent(email)+'&client_reference_id='+encodeURIComponent(ref)+'" data-amount="'+a[0]+'"><span>Pay '+g(+a[0])+'</span><b>Get '+g(a[0]*m)+'</b><i>BUY &rarr;</i></a>'});
