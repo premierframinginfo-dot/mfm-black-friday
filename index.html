@@ -260,6 +260,18 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<style>
+.ticket{position:relative;box-sizing:border-box;width:100%;margin:20px auto 0;max-width:470px;padding:18px 20px 18px;border-radius:6px;text-align:center;color:#171717;background:linear-gradient(115deg,#8a6a2f 0%,#d9bd7a 30%,#f3e2ae 48%,#c9a24f 66%,#7d5f28 100%);box-shadow:0 10px 30px rgba(0,0,0,.45);-webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket[hidden]{display:none}
+.ticket::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(23,23,23,.35);border-radius:4px;pointer-events:none}
+.tk-eye{margin:0;font-size:11px;letter-spacing:3px;font-weight:600}
+.tk-h{margin:6px 0 2px;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:1px}
+.tk-p{margin:0 0 12px;font-size:14px}
+.tk-row{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap}
+.tk-row input{flex:1 1 180px;min-width:0;font:inherit;font-size:16px;padding:12px;border:0;border-radius:2px;background:#fffdf7}
+.tk-row button{flex:1 0 auto;background:#171717;color:#DFD2B2;border:0;padding:12px 18px;font-weight:600;font-size:12px;letter-spacing:2px;cursor:pointer;border-radius:2px}
+.tk-row button:hover{color:#fff}
+</style>
 </head>
 <body>
 <div style="width: 100%; min-height: 100%; box-sizing: border-box; background: #FFFFFF; display: flex; flex-direction: column">
@@ -274,9 +286,11 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     <p id="hero-eyebrow" style="position: relative; margin: 0; font-size: 12px; letter-spacing: 4px; color: #C4A468">BLACK FRIDAY · FOUR DAYS ONLY</p>
     <h1 style="position: relative; margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: 3px; color: #FFFFFF; max-width: 860px"><span class="h1-bf">BLACK FRIDAY<br></span><span id="hero-rate" style="font-weight: 400">30% EXTRA FREE</span></h1>
     <p style="position: relative; margin: 0; font-size: 20px; line-height: 1.6; font-weight: 500; color: #FFFFFF; text-shadow: 0 1px 10px rgba(0,0,0,0.7); max-width: 720px" id="hero-ex">Buy a MisterFrameMan voucher and receive an extra 30% for free.<br>For example: buy a £500 voucher and receive a £650 voucher.</p>
-    <form id="hero-scratch" hidden novalidate style="position: relative; margin: 16px auto 0; max-width: 460px; border: 1px solid #C4A468; padding: 14px; background: rgba(0,0,0,.55); text-align: center">
-      <p style="margin: 0 0 10px; font-size: 15px; line-height: 1.45; font-weight: 600; color: #DFD2B2">Today only: scratch for your personal offer.<br><span style="font-weight:400;color:#fff">Minimum 30%, up to 50% extra free.</span></p>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap"><input id="hs-email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email" style="flex: 1 1 180px; min-width: 0; font: inherit; font-size: 16px; padding: 12px; border: 0; border-radius: 2px"><button type="submit" style="flex: 0 0 auto; background: #9A7638; color: #fff; border: 0; padding: 12px 16px; font-weight: 600; font-size: 12px; letter-spacing: 2px; cursor: pointer; border-radius: 2px">REVEAL MY OFFER</button></div>
+    <form id="hero-scratch" hidden novalidate class="ticket">
+      <p class="tk-eye">YOUR SCRATCH CARD · TODAY ONLY</p>
+      <p class="tk-h">30%? 40%? 50%?</p>
+      <p class="tk-p">Pop your email in and scratch to find out.</p>
+      <div class="tk-row"><input id="hs-email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button type="submit">SCRATCH &rarr;</button></div>
     </form>
     <p id="cd-label" style="position: relative; margin: 14px 0 0; font-size: 18px; font-weight: 700; letter-spacing: 5px; color: #DFD2B2">CLOSES IN</p>
     <div id="cd-wrap" style="position: relative; display: flex; gap: 10px; align-items: flex-end; margin-top: 10px">
@@ -519,7 +533,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     {start:"2026-11-23T09:00:00+00:00", rate:0.5, vip:true, closing:"Ends midnight Wednesday. Then it drops to 30%.", terms:"50% extra on any amount, VIP early access from 9am Monday 23 November until midnight Wednesday 25 November 2026."},              /* VIP window: only people who arrive with ?vip=early see it */
     {start:"2026-11-26T00:00:00+00:00", gap:true, vip:true},             /* VIP window closes at midnight Wednesday; closed until 8am Thursday */
     {start:"2026-11-26T08:00:00+00:00", rate:0.3, closing:"Four days. Then it's gone.", terms:"30% extra on any amount, available from 8am Thursday 26 November until midnight Sunday 29 November 2026."},                        /* public: 30% any amount, Thursday 8am to Sunday midnight */
-    {start:"2026-11-30T00:00:00+00:00", rate:0.3, label:"LAST CHANCE · ENDS TONIGHT", closing:"Extended for one last day. Ends at midnight tonight.", terms:"30% extra on any amount, extended until midnight Monday 30 November 2026. Personal offers: enter your email and scratch to reveal your extra, minimum 30%, up to 50%, decided at random. Your offer is held under that email until midnight Wednesday 2 December 2026.", scratch:true} /* Cyber Monday: 50% any amount, 24 hours */
+    {start:"2026-11-30T00:00:00+00:00", rate:0.3, label:"CYBER MONDAY · TAKE A CHANCE", closing:"Extended for one last day. Ends at midnight tonight.", terms:"30% extra on any amount, extended until midnight Monday 30 November 2026. Personal offers: enter your email and scratch to reveal your extra, minimum 30%, up to 50%, decided at random. Your offer is held under that email until midnight Wednesday 2 December 2026.", scratch:true} /* Cyber Monday: 50% any amount, 24 hours */
   ];
   var CLOSE=new Date("2026-12-01T00:00:00+00:00").getTime();
   var LINKS={ /* LIVE Stripe Payment Links, Premier Framing account, made 16 Nov 2026 */
@@ -546,6 +560,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
     document.getElementById("hero-ex").innerHTML=ex;
     document.getElementById("choose-h").innerHTML="Buy a Voucher &amp; Receive "+pct(topRate(r))+" Extra Free"+(r.min!=null?" on "+gbp(r.min)+"+":"");
     var eb=document.getElementById("hero-eyebrow");if(eb)eb.textContent=r.label?r.label:(r.vip?"BLACK FRIDAY · VIP EARLY ACCESS":"BLACK FRIDAY · FOUR DAYS ONLY");
+    if(r.scratch){document.getElementById("hero-rate").textContent="30-50% EXTRA FREE";document.getElementById("hero-ex").innerHTML="Take a chance. Every card wins at least 30%.<br>One in ten wins 50%.";document.getElementById("choose-h").innerHTML="Scratch First, Then Choose Your Voucher";var ci=document.getElementById("choose-intro");if(ci)ci.textContent="Scratch your card at the top first. Your personal figures show before you pay.";}
   }
   function rateFor(amount){var r=currentRow();if(r.min!=null&&amount<r.min)return r.below;return r.rate}
   function pct(x){return Math.round(x*100)+"%"}
@@ -598,7 +613,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   var talk=document.getElementById("talk");
   document.querySelectorAll(".talk").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();talk.classList.add("on");talk.querySelector(".x").focus();});});
   talk.querySelector(".x").addEventListener("click",function(){talk.classList.remove("on")});talk.addEventListener("click",function(e){if(e.target===talk)talk.classList.remove("on")});
-  document.querySelectorAll(".buy").forEach(function(a){a.addEventListener("click",function(e){if(body.className==="pre"||body.className==="closed"){e.preventDefault();e.stopImmediatePropagation();openSoon();return;}
+  document.querySelectorAll(".buy").forEach(function(a){a.addEventListener("click",function(e){try{if(currentRow().scratch){e.preventDefault();e.stopImmediatePropagation();var em=null;try{em=localStorage.getItem("mfm_offer_email")}catch(_){}if(em){location.href="offer.html";return}var hf=document.getElementById("hero-scratch");window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){var i=document.getElementById("hs-email");if(i)i.focus({preventScroll:true})},500);return}}catch(_){}if(body.className==="pre"||body.className==="closed"){e.preventDefault();e.stopImmediatePropagation();openSoon();return;}
     var k=a.getAttribute("data-amount");try{if(window.fbq){var v=+k>0?+k:0;fbq("track","InitiateCheckout",v?{value:v,currency:"GBP"}:{})}}catch(err){}try{if(window.gtag){var gv=+k>0?+k:0;gtag("event","begin_checkout",gv?{value:gv,currency:"GBP",items:[{item_name:"Framing voucher "+k}]}:{items:[{item_name:"Framing voucher (own amount)"}]})}}catch(err){}if(k==="custom"){try{localStorage.setItem("mfm_bf26",JSON.stringify({custom:true,pay:0,rate:currentRow().rate,row:currentRow(),at:NOW()}))}catch(err){}return}var amt=+k;if(amt>0){var rate=rateFor(amt);try{localStorage.setItem("mfm_bf26",JSON.stringify({custom:false,pay:amt,get:Math.round(amt*(1+rate)),rate:rate,row:currentRow(),at:NOW()}))}catch(err){}}},true);});
   soon.querySelector(".x").addEventListener("click",closeSoon);soon.addEventListener("click",function(e){if(e.target===soon)closeSoon()});document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSoon();talk.classList.remove("on");}});
   function titles(){var t=body.className==="pre"?((isVip&&!inGap())?"Early access opens Monday 23 November at 9am":"Opens Thursday 26 November at 8am"):body.className==="closed"?"Closed at midnight on Monday 30 November":"";document.querySelectorAll(".buy").forEach(function(a){if(t)a.setAttribute("title",t);else a.removeAttribute("title")});}
@@ -642,7 +657,7 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   function vis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
   function upd(){if(!bar)return;var past=hero&&hero.getBoundingClientRect().bottom<0;var show=past&&!vis(grid)&&!vis(qf)&&!vis(foot)&&!document.querySelector("#q-form input:focus,#q-form textarea:focus");bar.classList.toggle("on",!!show)}
   addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);setTimeout(upd,500);
-  try{var r=currentRow();document.getElementById("sb-rate").textContent=pct(r.rate)+" extra free";var el=document.getElementById("ends-line");var cr=r,nr=visible.filter(function(x){return x.t>cr.t})[0]||null,endT=nr?nr.t:CLOSE,d=new Date(endT-60000);document.getElementById("sb-end").textContent=(r.label&&/TODAY/.test(r.label))?"Today only, ends midnight":"Ends midnight "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]}catch(e){}
+  try{var r=currentRow();document.getElementById("sb-rate").textContent=r.scratch?"30-50% extra free":pct(r.rate)+" extra free";var el=document.getElementById("ends-line");var cr=r,nr=visible.filter(function(x){return x.t>cr.t})[0]||null,endT=nr?nr.t:CLOSE,d=new Date(endT-60000);document.getElementById("sb-end").textContent=(r.label&&/TODAY/.test(r.label))?"Today only, ends midnight":"Ends midnight "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getDay()]}catch(e){}
 })();
 </script>
 <script>
