@@ -90,6 +90,21 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<style>
+#scratch{margin:0 auto 30px;max-width:440px;background:#171717;border:1px solid #9A7638;padding:24px 22px 20px}
+#scratch[hidden]{display:none}
+.sc-eye{margin:0 0 8px;font-size:11px;letter-spacing:3px;color:#C4A468}
+.sc-h{margin:0 0 16px;font-size:19px;line-height:1.35;font-weight:600;color:#fff}
+.sc-card{position:relative;width:100%;aspect-ratio:2/1;border-radius:4px;overflow:hidden;background:#fbf8f1;touch-action:none;user-select:none;-webkit-user-select:none}
+.sc-res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:#171717}
+.sc-res b{display:block;font-size:44px;line-height:1;font-weight:700;color:#9A7638}
+.sc-res span{display:block;margin-top:8px;font-size:14px;line-height:1.45}
+.sc-res small{display:block;margin-top:6px;font-size:12px;letter-spacing:1px;color:#777}
+#sc-can{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;transition:opacity .6s ease}
+.sc-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#bbb}
+.sc-btn{margin-top:10px;background:none;border:0;color:#9A9A9A;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:8px}
+@media (prefers-reduced-motion:reduce){#sc-can{transition:none}}
+</style>
 </head>
 <body>
 <header style="background: #171717; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
@@ -100,6 +115,13 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   <p style="margin: 0 0 14px; font-size: 12px; letter-spacing: 4px; color: #9A7638">PAYMENT RECEIVED</p>
   <h1 style="margin: 0 0 18px; font-size: 40px; line-height: 1.15; font-weight: 600; color: #171717">Thank you. That's done.</h1>
   <p id="figure" style="display: none; margin: 0 auto 22px; max-width: 420px; background: #171717; border: 1px solid #9A7638; padding: 18px 22px; color: #FFFFFF; font-size: 15px; line-height: 1.6">You paid <strong id="f-pay" style="color: #DFD2B2"></strong>. Your framing credit is <strong id="f-get" style="color: #DFD2B2; font-size: 22px"></strong>.</p>
+  <div id="scratch" hidden>
+    <p class="sc-eye">ONE LAST THING</p>
+    <p class="sc-h">Scratch to see if your voucher gets upgraded to 50%</p>
+    <div class="sc-card"><div class="sc-res" id="sc-res" aria-live="polite"></div><canvas id="sc-can" aria-label="Scratch card. Drag your finger or mouse across it to reveal."></canvas></div>
+    <p class="sc-note" id="sc-note">1 in 6 vouchers bought today are upgraded from 30% to 50% extra.</p>
+    <button type="button" id="sc-btn" class="sc-btn">Reveal without scratching</button>
+  </div>
   <p style="margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: #444">Your payment has gone through. Stripe is emailing you a receipt now, and Gary will email your confirmation with the credit on your account, ready to use from 31 January 2027.</p>
   <p style="margin: 0 0 36px; font-size: 15px; line-height: 1.6; color: #666">If you told us it's a gift, he'll be in touch about the note. Questions in the meantime? Email <a href="mailto:gary@premierframing.com" style="color: #9A7638">gary@premierframing.com</a> or call or WhatsApp 0800 0141007.</p>
   <div style="background: #171717; border: 1px solid #9A7638; padding: 28px 24px; text-align: left; display: grid; gap: 14px">
@@ -118,6 +140,46 @@ src="https://www.facebook.com/tr?id=1788647805521425&ev=PageView&noscript=1"
   if(d.custom){var r=d.row||{},pc=function(x){return Math.round(x*100)+"%"};f.innerHTML=r.min!=null?("You chose your own amount. We add <strong style=\"color:#DFD2B2\">"+pc(r.rate)+" extra</strong> on "+g(r.min)+" and above, "+pc(r.below)+" below. Gary's confirmation will show the exact credit on what you paid."):("You chose your own amount. Whatever you paid, we add <strong style=\"color:#DFD2B2;font-size:22px\">"+pc(r.rate||d.rate)+" extra</strong>. Gary's confirmation will show the exact credit.");}
   else{document.getElementById("f-pay").textContent=g(d.pay);document.getElementById("f-get").textContent=g(d.get);}
   f.style.display="block";}}catch(e){}})();
+</script>
+<script>
+/* Scratch card (30 Nov 2026 only): 1 in 6 purchases upgraded from 30% to 50%. Result is fixed per purchase, so replaying gives the same answer. */
+(function(){try{
+  var d=JSON.parse(localStorage.getItem("mfm_bf26")||"null"),now=Date.now();
+  var S=new Date("2026-11-30T00:00:00+00:00").getTime(),E=new Date("2026-12-01T00:00:00+00:00").getTime();
+  if(!d||!(d.at>=S&&d.at<E)||now-d.at>864e5||!(d.pay>0||d.custom))return;
+  var h=2166136261,str="mfmbf26:"+d.at;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  var win=(h%6)===0,code="MFM-"+(h%1679616).toString(36).toUpperCase().padStart(4,"0");
+  var g=function(n){return "£"+Math.round(n).toLocaleString("en-GB")};
+  var box=document.getElementById("scratch"),res=document.getElementById("sc-res"),can=document.getElementById("sc-can"),note=document.getElementById("sc-note"),btn=document.getElementById("sc-btn");
+  var newGet=d.pay>0?g(d.pay*1.5):null;
+  res.innerHTML=win?("<b>50%</b><span>You've been upgraded. "+(newGet?"Your credit is now <strong>"+newGet+"</strong>.":"We'll add 50% instead of 30%.")+"</span><small>Your code: "+code+"</small>"):("<b>30%</b><span>Not this time, but your 30% extra is safe.</span><small>Your code: "+code+"</small>");
+  box.hidden=false;
+  var KEY="mfm_bf26_sc";var done=false;
+  function finish(){if(done)return;done=true;can.style.opacity="0";setTimeout(function(){can.style.display="none"},650);btn.hidden=true;
+    note.textContent=win?"Gary will add the upgrade to your confirmation email. Keep your code just in case.":"Thank you for buying. Gary will be in touch with your confirmation.";
+    try{if(localStorage.getItem(KEY)!==String(d.at)){localStorage.setItem(KEY,String(d.at));
+      var fd=new FormData();fd.append("tab","MFM scratch results");fd.append("form","MFM Black Friday scratch card");fd.append("first_name","Scratch card");fd.append("last_name",win?"UPGRADE 50%":"30%");fd.append("email","");fd.append("phone","");
+      fd.append("message","Scratch card result: "+(win?"WIN, upgrade to 50%":"30% (no upgrade)")+"\nCode: "+code+"\nPaid: "+(d.pay>0?g(d.pay):"own amount")+(win&&newGet?"\nNew credit: "+newGet:"")+"\nCheckout clicked at: "+new Date(d.at).toLocaleString("en-GB",{timeZone:"Europe/London"})+"\nMatch this to the Stripe payment made just after that time.");
+      fd.append("opt_in","No");
+      fetch("https://script.google.com/macros/s/AKfycbxadnXU1xpwHz77IsxcyHKN9ZCqIUWZnjHcop5fIpYc01oRxZyba95kdjFuN39mE2OT/exec",{method:"POST",mode:"no-cors",body:fd}).catch(function(){});
+      try{if(window.gtag)gtag("event","scratch_reveal",{result:win?"50":"30"})}catch(e){}}}catch(e){}}
+  if(localStorage.getItem(KEY)===String(d.at)){can.style.display="none";btn.hidden=true;done=true;note.textContent=win?"Gary will add the upgrade to your confirmation email.":"Thank you for buying.";return}
+  btn.addEventListener("click",finish);
+  var ctx=can.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2),W,H;
+  function paint(){var r=can.getBoundingClientRect();W=r.width;H=r.height;can.width=W*dpr;can.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var gr=ctx.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#8a6a2f");gr.addColorStop(.35,"#d9bd7a");gr.addColorStop(.5,"#f3e2ae");gr.addColorStop(.65,"#c9a24f");gr.addColorStop(1,"#7d5f28");
+    ctx.globalCompositeOperation="source-over";ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(23,23,23,.78)";ctx.font="600 13px Poppins,Helvetica,Arial,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("S C R A T C H   H E R E",W/2,H/2);ctx.globalCompositeOperation="destination-out"}
+  paint();
+  var down=false,last=null,moves=0;
+  function pos(e){var r=can.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function line(a,b){ctx.lineWidth=Math.max(28,W*0.09);ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+  function check(){var px=ctx.getImageData(0,0,can.width,can.height).data,c=0,n=0;for(var i=3;i<px.length;i+=64){n++;if(px[i]===0)c++}if(c/n>0.5)finish()}
+  can.addEventListener("pointerdown",function(e){down=true;last=pos(e);line(last,last);try{can.setPointerCapture(e.pointerId)}catch(_){} e.preventDefault()});
+  can.addEventListener("pointermove",function(e){if(!down||done)return;var p=pos(e);line(last,p);last=p;if(++moves%8===0)check();e.preventDefault()});
+  ["pointerup","pointercancel"].forEach(function(t){can.addEventListener(t,function(){down=false;if(!done)check()})});
+}catch(e){}})();
 </script>
 </body>
 </html>
